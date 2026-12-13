@@ -20,7 +20,7 @@ const Layout = () => {
   };
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-[100dvh] overflow-x-hidden">
       <header className="flex flex-wrap items-center justify-between gap-2 border-b px-4 py-3 sm:px-6">
         <Link to="/" className="whitespace-nowrap text-lg font-semibold">
           My todos
