@@ -1,70 +1,82 @@
-# Getting Started with Create React App
+# Todo App (React + Node.js)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A full-stack task manager with user accounts. Visitors can browse the app
+without signing in, and are asked to register when they try to add a task.
+Each user sees and manages only their own tasks.
 
-## Available Scripts
+**Live demo:** YOUR_VERCEL_URL
+**API:** YOUR_RENDER_URL
 
-In the project directory, you can run:
+> The API runs on a free Render instance, so the first request after a period
+> of inactivity can take up to a minute while it wakes up. Data on the free
+> tier also resets when the service restarts.
 
-### `npm start`
+<!-- Add 1 or 2 screenshots here, e.g. ![Todo page](./screenshots/todos.png) -->
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Features
+- Register and login with JWT authentication
+- Live password checklist on the register form (8+ characters, upper and
+  lower case, a number), enforced again on the server
+- Header that changes with login state: Login/Register when logged out, the
+  user's name and Logout when logged in
+- Add, complete and delete tasks, with a confirmation popup before deleting
+- Protected API: users can only read and change their own tasks
+- Dark theme by default with a light/dark toggle that remembers your choice
+- Responsive layout and smooth animations (respects reduced-motion settings)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Tech Stack
+**Frontend:** React (Create React App), React Router, Context API,
+Tailwind CSS
+**Backend:** Node.js, Express, NeDB, JSON Web Tokens, bcryptjs
+**Hosting:** Vercel (frontend) and Render (backend)
 
-### `npm test`
+## Project Structure
+```
+todo-auth/
+├── src/
+│   ├── component/
+│   │   ├── auth/            # login.jsx, register.jsx
+│   │   ├── context/         # authContext.js, themeContext.js
+│   │   └── todo.jsx         # todo page
+│   ├── layout.jsx           # header and page outlet
+│   ├── api.js               # all backend calls
+│   └── App.js               # routes
+└── todo-backend/            # Express API (see its README)
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Run Locally
 
-### `npm run build`
+Requires Node.js 18 or newer.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+1. **Start the backend**
+   ```bash
+   cd todo-backend
+   npm install
+   cp .env.example .env     # then set JWT_SECRET
+   npm run dev
+   ```
+   The API runs on http://localhost:5000.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+2. **Start the frontend** (in a second terminal, from the project root)
+   ```bash
+   npm install
+   npm start
+   ```
+   The app opens at http://localhost:3000.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Environment variables
+| Variable | Where | Purpose |
+|---|---|---|
+| `JWT_SECRET` | `todo-backend/.env` | Secret used to sign login tokens |
+| `REACT_APP_API_URL` | frontend `.env` | API address (defaults to `http://localhost:5000`) |
 
-### `npm run eject`
+See [`todo-backend/README.md`](./todo-backend/README.md) for the API reference.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Known Limitations
+- Login tokens are stored in `localStorage`, which is simple but can be read
+  by scripts on the page. HTTP-only cookies would be safer for production.
+- NeDB stores data in local files, so it resets on free-tier restarts. A
+  hosted database such as PostgreSQL or MongoDB would keep it.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## Author
+Biswajit Das | [GitHub](https://github.com/Biswajit9999) | [LinkedIn](https://www.linkedin.com/in/biswajit-das-44a4751b1)
