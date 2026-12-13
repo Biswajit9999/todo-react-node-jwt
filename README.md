@@ -32,7 +32,7 @@ Tailwind CSS
 
 ## Project Structure
 ```
-todo-auth/
+todo-react-node-jwt/
 ├── src/
 │   ├── component/
 │   │   ├── auth/            # login.jsx, register.jsx
